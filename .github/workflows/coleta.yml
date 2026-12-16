@@ -4,10 +4,12 @@ name: Coleta do dia (Ares)
 # Precisa dos secrets ARES_USER e ARES_PASS (Settings > Secrets and variables > Actions).
 on:
   schedule:
-    # A curva do dia da Ares já traz potência e temperatura: 1 coleta à noite basta.
-    # Segunda tentativa porque o GitHub às vezes atrasa ou pula execuções agendadas.
-    - cron: "45 23 * * *"   # 20:45 em Brasília
-    - cron: "15 1 * * *"    # 22:15 em Brasília
+    # De dia (05h-19h em Brasília), a cada 30 min, para o widget da tela inicial mostrar a geração atual.
+    # O GitHub pode atrasar ou pular execuções agendadas; sem mudança nos dados, nada é publicado.
+    - cron: "*/30 8-22 * * *"
+    # Fechamento do dia (20:45 e 22:15 em Brasília)
+    - cron: "45 23 * * *"
+    - cron: "15 1 * * *"
   workflow_dispatch:
 permissions:
   contents: write
